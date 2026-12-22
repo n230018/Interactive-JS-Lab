@@ -53,3 +53,66 @@ ${blockMessage}`;
 // Connect button to function
 document.getElementById("scopeBtn")
     .addEventListener("click", exploreScope);
+
+// 1. Function Declaration
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+document.getElementById("declarationBtn")
+    .addEventListener("click", function () {
+        let total = calculateTotal(80, 2);
+
+        document.getElementById("functionOutput")
+            .textContent = "Total: ₹" + total;
+
+        console.log("Total:", total);
+    });
+
+
+// 2. Function Expression
+const calculateGST = function (amount) {
+    return amount * 0.05;
+};
+
+document.getElementById("expressionBtn")
+    .addEventListener("click", function () {
+        let gst = calculateGST(500);
+
+        document.getElementById("functionOutput")
+            .textContent = "GST: ₹" + gst;
+    });
+
+
+// 3. Arrow Function
+const calculateDiscount = (amount) => amount * 0.10;
+
+document.getElementById("arrowBtn")
+    .addEventListener("click", function () {
+        let discount = calculateDiscount(500);
+
+        document.getElementById("functionOutput")
+            .textContent = "Discount: ₹" + discount;
+    });
+
+
+// 4. Anonymous Function
+document.getElementById("anonymousBtn")
+    .addEventListener("click", function () {
+        document.getElementById("functionOutput")
+            .textContent = "Anonymous function executed!";
+    });
+
+
+// 5. Immediately Invoked Function Expression
+(function () {
+    console.log("Canteen Application Initialized");
+})();
+
+document.getElementById("iifeBtn")
+    .addEventListener("click", function () {
+        (function () {
+            document.getElementById("functionOutput")
+                .textContent = "IIFE executed successfully!";
+        })();
+    });
