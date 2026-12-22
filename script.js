@@ -116,3 +116,85 @@ document.getElementById("iifeBtn")
                 .textContent = "IIFE executed successfully!";
         })();
     });
+
+
+// JavaScript Events
+
+const mouseBtn = document.getElementById("mouseBtn");
+const eventOutput = document.getElementById("eventOutput");
+
+// Mouse click
+mouseBtn.addEventListener("click", function () {
+    eventOutput.textContent = "Mouse clicked!";
+});
+
+// Double click
+mouseBtn.addEventListener("dblclick", function () {
+    eventOutput.textContent = "Mouse double-clicked!";
+});
+
+// Mouse enters button
+mouseBtn.addEventListener("mouseover", function () {
+    mouseBtn.style.backgroundColor = "orange";
+});
+
+// Mouse leaves button
+mouseBtn.addEventListener("mouseout", function () {
+    mouseBtn.style.backgroundColor = "";
+});
+
+// Mouse pressed
+mouseBtn.addEventListener("mousedown", function () {
+    eventOutput.textContent = "Mouse button pressed!";
+});
+
+// Mouse released
+mouseBtn.addEventListener("mouseup", function () {
+    eventOutput.textContent = "Mouse button released!";
+});
+
+// Keyboard events
+const keyInput = document.getElementById("keyInput");
+
+keyInput.addEventListener("keydown", function (event) {
+    eventOutput.textContent = "Key pressed: " + event.key;
+});
+
+keyInput.addEventListener("keyup", function (event) {
+    console.log("Key released:", event.key);
+});
+
+keyInput.addEventListener("input", function () {
+    console.log("Current text:", keyInput.value);
+});
+
+// Form events
+const demoForm = document.getElementById("demoForm");
+const studentName = document.getElementById("studentName");
+
+studentName.addEventListener("focus", function () {
+    studentName.style.borderColor = "green";
+});
+
+studentName.addEventListener("blur", function () {
+    studentName.style.borderColor = "#ccc";
+});
+
+demoForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    eventOutput.textContent =
+        "Form submitted! Name: " + studentName.value;
+});
+
+// Page loaded
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("Canteen page is ready!");
+});
+
+// Window resized
+window.addEventListener("resize", function () {
+    console.log("Window width:", window.innerWidth);
+});
+
+    
