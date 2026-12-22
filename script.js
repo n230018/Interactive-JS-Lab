@@ -271,4 +271,58 @@ document.getElementById("customEventBtn")
         document.dispatchEvent(orderEvent);
     });
 
-    
+document.getElementById("autoAddBtn")
+    .addEventListener("click", function () {
+
+        triggerBtn.click();
+        document.dispatchEvent(cartUpdateEvent);
+    });
+
+
+// Step 7: JavaScript Popup Boxes
+
+const popupOutput = document.getElementById("popupOutput");
+
+// 1. Alert Box
+document.getElementById("alertBtn")
+    .addEventListener("click", function () {
+
+        alert("Order placed successfully!");
+
+        popupOutput.textContent = "Alert box displayed!";
+    });
+
+
+// 2. Confirm Box
+document.getElementById("confirmBtn")
+    .addEventListener("click", function () {
+
+        let result = confirm("Do you want to place the order?");
+
+        if (result) {
+            popupOutput.textContent = "Order Confirmed!";
+        } else {
+            popupOutput.textContent = "Order Cancelled!";
+        }
+    });
+
+
+// 3. Prompt Box
+document.getElementById("promptBtn")
+    .addEventListener("click", function () {
+
+        let customerName = prompt("Enter your name:");
+
+        if (customerName === null) {
+            popupOutput.textContent = "Name entry cancelled.";
+        } else if (customerName.trim() === "") {
+            popupOutput.textContent = "Please enter a name.";
+        } else {
+            popupOutput.textContent =
+                "Welcome, " + customerName.trim() + "!";
+        }
+    });
+
+alert("Order placed successfully!");
+let result = confirm("Do you want to place the order?");
+let customerName = prompt("Enter your name:");
