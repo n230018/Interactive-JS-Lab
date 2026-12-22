@@ -326,3 +326,184 @@ document.getElementById("promptBtn")
 alert("Order placed successfully!");
 let result = confirm("Do you want to place the order?");
 let customerName = prompt("Enter your name:");
+
+// Step 8: Campus Canteen Ordering System
+
+const foods = [
+    { name: "Veg Fried Rice", price: 80 },
+    { name: "Chicken Biryani", price: 150 },
+    { name: "Masala Dosa", price: 60 },
+    { name: "Sandwich", price: 50 },
+    { name: "Fresh Juice", price: 40 }
+];
+
+const canteenCart = [];
+
+function displayFoodMenu(search = "") {
+    const menu = document.getElementById("foodMenu");
+    menu.replaceChildren();
+
+    foods.forEach(function (food) {
+        if (!food.name.toLowerCase().includes(search.toLowerCase())) {
+            return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "food-card";
+
+        const title = document.createElement("h3");
+        title.textContent = food.name;
+
+        const price = document.createElement("p");
+        price.textContent = "Price: ₹" + food.price;
+
+        const button = document.createElement("button");
+        button.textContent = "Add to Cart";
+        button.addEventListener("click", function () {
+            addFoodToCart(food);
+        });
+
+        card.append(title, price, button);
+        menu.appendChild(card);
+    });
+}
+
+function addFoodToCart(food) {
+    const existing = canteenCart.find(function (item) {
+        return item.name === food.name;
+    });
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        canteenCart.push({
+            name: food.name,
+            price: food.price,
+            quantity: 1
+        });
+    }
+
+    document.dispatchEvent(new CustomEvent("canteenCartUpdated"));
+}
+
+function changeQuantity(index, amount) {
+    canteenCart[index].quantity += amount;
+
+    if (canteenCart[index].quantity <= 0) {
+        canteenCart.splice(index, 1);
+    }
+
+    document.dispatchEvent(new CustomEvent("canteenCartUpdated"));
+}
+
+function removeFood(index) {
+    canteenCart.splice(index, 1);
+
+    document.dispatchEvent(new CustomEvent("canteenCartUpdated"));
+}
+
+function displayCart() {
+    const cartList = document.getElementById("cartList");
+    cartList.replaceChildren();
+
+    let subtotal = 0;
+
+    canteenCart.forEach(function (item, index) {
+        const itemTotal = calculateTotal(item.price, item.quantity);
+        subtotal += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const details = document.createElement("p");
+        details.textContent =
+            item.name + " | Price: ₹" + item.price +
+            " | Quantity: " + item.quantity +
+            " | Subtotal: ₹" + itemTotal;
+
+        const minus = document.createElement("button");
+        minus.textContent = "-";
+        minus.onclick = function () {
+            changeQuantity(index, -1);
+        };
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = function () {
+            changeQuantity(index, 1);
+        };
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.onclick = function () {
+            removeFood(index);
+        };
+
+        row.append(details, minus, plus, remove);
+        cartList.appendChild(row);
+    });
+
+    if (canteenCart.length === 0) {
+        cartList.textContent = "Your cart is empty.";
+    }
+
+    const discount = calculateDiscount(subtotal);
+    const gst = calculateGST(subtotal - discount);
+    const finalBill = subtotal - discount + gst;
+
+    document.getElementById("subtotal").textContent =
+        subtotal.toFixed(2);
+
+    document.getElementById("discount").textContent =
+        discount.toFixed(2);
+
+    document.getElementById("gst").textContent =
+        gst.toFixed(2);
+
+    document.getElementById("finalBill").textContent =
+        finalBill.toFixed(2);
+}
+
+document.addEventListener("canteenCartUpdated", displayCart);
+
+document.getElementById("foodSearch")
+    .addEventListener("input", function (event) {
+        displayFoodMenu(event.target.value);
+    });
+
+    document.getElementById("placeOrderBtn")
+    .addEventListener("click", function () {
+
+        const orderOutput = document.getElementById("orderOutput");
+
+        if (canteenCart.length === 0) {
+            alert("Please add food to your cart first.");
+            return;
+        }
+
+        const customerName = prompt("Enter your name:");
+
+        if (customerName === null || customerName.trim() === "") {
+            orderOutput.textContent = "Order cancelled.";
+            return;
+        }
+
+        const confirmed = confirm("Do you want to place this order?");
+
+        if (!confirmed) {
+            orderOutput.textContent = "Order cancelled.";
+            return;
+        }
+
+        orderOutput.textContent =
+            "Order placed successfully!\nCustomer: " +
+            customerName.trim();
+
+        canteenCart.length = 0;
+        displayCart();
+
+        alert("Order placed successfully!");
+    });
+
+displayFoodMenu();
+displayCart();
