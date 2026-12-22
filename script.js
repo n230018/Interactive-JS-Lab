@@ -330,11 +330,31 @@ let customerName = prompt("Enter your name:");
 // Step 8: Campus Canteen Ordering System
 
 const foods = [
-    { name: "Veg Fried Rice", price: 80 },
-    { name: "Chicken Biryani", price: 150 },
-    { name: "Masala Dosa", price: 60 },
-    { name: "Sandwich", price: 50 },
-    { name: "Fresh Juice", price: 40 }
+    {
+        name: "Veg Fried Rice",
+        price: 80,
+        image: "images/veg-fried-rice.jpg"
+    },
+    {
+        name: "Chicken Biryani",
+        price: 150,
+        image: "images/chicken-biryani.jpg"
+    },
+    {
+        name: "Masala Dosa",
+        price: 60,
+        image: "images/masala-dosa.jpg"
+    },
+    {
+        name: "Sandwich",
+        price: 50,
+        image: "images/sandwich.jpg"
+    },
+    {
+        name: "Fresh Juice",
+        price: 40,
+        image: "images/fresh-juice.jpg"
+    }
 ];
 
 const canteenCart = [];
@@ -350,6 +370,10 @@ function displayFoodMenu(search = "") {
 
         const card = document.createElement("div");
         card.className = "food-card";
+        const img = document.createElement("img");
+        img.src = food.image;
+        img.alt = food.name;
+        img.className = "food-image";
 
         const title = document.createElement("h3");
         title.textContent = food.name;
@@ -363,7 +387,7 @@ function displayFoodMenu(search = "") {
             addFoodToCart(food);
         });
 
-        card.append(title, price, button);
+        card.append(img, title, price, button);
         menu.appendChild(card);
     });
 }
@@ -471,7 +495,7 @@ document.getElementById("foodSearch")
         displayFoodMenu(event.target.value);
     });
 
-    document.getElementById("placeOrderBtn")
+document.getElementById("placeOrderBtn")
     .addEventListener("click", function () {
 
         const orderOutput = document.getElementById("orderOutput");
