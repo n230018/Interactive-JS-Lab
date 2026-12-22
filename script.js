@@ -197,4 +197,78 @@ window.addEventListener("resize", function () {
     console.log("Window width:", window.innerWidth);
 });
 
+// Step 6: JavaScript Event Triggers
+
+const triggerOutput = document.getElementById("triggerOutput");
+
+// 1. Inline Event Handling
+function showTriggerMessage() {
+    triggerOutput.textContent = "Inline event executed!";
+}
+
+
+// 2. DOM Event Property
+document.getElementById("propertyBtn").onclick = function () {
+    triggerOutput.textContent = "DOM event property executed!";
+};
+
+
+// 3. addEventListener()
+const triggerBtn = document.getElementById("triggerBtn");
+
+function handleTriggerClick() {
+    triggerOutput.textContent = "Event listener executed!";
+}
+
+triggerBtn.addEventListener("click", handleTriggerClick);
+
+
+// 4. removeEventListener()
+document.getElementById("removeListenerBtn")
+    .addEventListener("click", function () {
+
+        triggerBtn.removeEventListener("click", handleTriggerClick);
+
+        triggerOutput.textContent = "Event listener removed!";
+    });
+
+
+// 5. dispatchEvent() with a custom cart event
+const cartUpdateEvent = new Event("itemAdded");
+
+document.addEventListener("itemAdded", function () {
+    triggerOutput.textContent = "Cart updated automatically!";
+    console.log("Item added to cart");
+});
+
+
+// 6. click() - Automatically trigger a button
+document.getElementById("autoAddBtn")
+    .addEventListener("click", function () {
+
+        document.dispatchEvent(cartUpdateEvent);
+    });
+
+
+// 7. CustomEvent()
+document.addEventListener("orderPlaced", function (event) {
+
+    triggerOutput.textContent =
+        "Order ID: " + event.detail.orderId +
+        "\nStatus: " + event.detail.status;
+});
+
+document.getElementById("customEventBtn")
+    .addEventListener("click", function () {
+
+        const orderEvent = new CustomEvent("orderPlaced", {
+            detail: {
+                orderId: 101,
+                status: "Success"
+            }
+        });
+
+        document.dispatchEvent(orderEvent);
+    });
+
     
