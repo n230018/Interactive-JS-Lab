@@ -389,6 +389,15 @@ function displayFoodMenu(search = "") {
 
         card.append(img, title, price, button);
         menu.appendChild(card);
+
+        if (typeof VanillaTilt !== "undefined") {
+            VanillaTilt.init(card, {
+                max: 8,
+                speed: 1000,
+                glare: true,
+                "max-glare": 0.5
+            });
+        }
     });
 }
 
