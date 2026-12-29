@@ -323,9 +323,7 @@ document.getElementById("promptBtn")
         }
     });
 
-alert("Order placed successfully!");
-let result = confirm("Do you want to place the order?");
-let customerName = prompt("Enter your name:");
+
 
 // Step 8: Campus Canteen Ordering System
 
@@ -557,5 +555,74 @@ if (typedMessage && typeof Typed !== "undefined") {
         backSpeed: 25,
         backDelay: 1200,
         loop: true
+    });
+}
+
+if (typeof AOS !== "undefined") {
+    AOS.init({
+        duration: 700,
+        once: true,
+        offset: 80
+    });
+}
+
+// Particles.js background in the Home section
+if (typeof particlesJS !== "undefined") {
+    particlesJS("particles-js", {
+        particles: {
+            number: {
+                value: 45,
+                density: {
+                    enable: true,
+                    value_area: 800
+                }
+            },
+            color: {
+                value: "#16a34a"
+            },
+            shape: {
+                type: "circle"
+            },
+            opacity: {
+                value: 0.45
+            },
+            size: {
+                value: 4,
+                random: true
+            },
+            line_linked: {
+                enable: true,
+                distance: 140,
+                color: "#22c55e",
+                opacity: 0.3,
+                width: 1
+            },
+            move: {
+                enable: true,
+                speed: 2
+            }
+        },
+        interactivity: {
+            detect_on: "canvas",
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "repulse"
+                },
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                }
+            },
+            modes: {
+                repulse: {
+                    distance: 100
+                },
+                push: {
+                    particles_nb: 3
+                }
+            }
+        },
+        retina_detect: true
     });
 }

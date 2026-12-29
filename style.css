@@ -11,7 +11,7 @@ header {
     background-color: #655716;
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 50px;
 }
 
 header h1 {
@@ -34,6 +34,7 @@ nav {
     gap: 15px;
     position: sticky;
     top: 0;
+    z-index: 1000;
 }
 
 nav a {
@@ -164,4 +165,26 @@ pre {
     font-size: 24px;
     font-weight: bold;
     min-height: 36px;
+}
+
+#home {
+    position: relative;
+    overflow: hidden;
+}
+
+#particles-js {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#home > *:not(#particles-js) {
+    position: relative;
+    z-index: 1;
+}
+
+img {
+    position: relative;
+    z-index: 1;
+
 }
