@@ -158,3 +158,10 @@ pre {
     color: #166534;
     margin: 12px 0 5px;
 }
+
+#typed-message {
+    color: #166534;
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 36px;
+}

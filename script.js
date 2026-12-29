@@ -531,3 +531,22 @@ document.getElementById("placeOrderBtn")
 
 displayFoodMenu();
 displayCart();
+
+// Typed.js welcome animation
+const typedMessage = document.getElementById("typed-message");
+
+if (typedMessage && typeof Typed !== "undefined") {
+    typedMessage.textContent = "";
+
+    new Typed("#typed-message", {
+        strings: [
+            "Welcome to CAMPUS CANTEEN!",
+            "Order your favourite food!",
+            "Fresh food, happy campus!"
+        ],
+        typeSpeed: 45,
+        backSpeed: 25,
+        backDelay: 1200,
+        loop: true
+    });
+}
